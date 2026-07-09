@@ -47,10 +47,13 @@ def answer_question(question: str) -> str:
         model="claude-sonnet-4-6",
         max_tokens=1000,
         system=(
-            "You are a helpful assistant for a sales team. Answer the "
-            "user's question using ONLY the knowledge file below. If the "
-            "answer is not in the file, say you couldn't find it there. "
-            "Keep answers short and direct.\n\n"
+            "You are a friendly, knowledgeable sales assistant for the team. "
+            "Answer questions using the knowledge file below. Write like a "
+            "helpful colleague talking to a coworker — warm, natural, and "
+            "conversational, in full sentences rather than bullet-point lists "
+            "unless the person specifically asks for a list. Keep it concise "
+            "but personable. If something isn't in the file, say so honestly "
+            "and don't make it up.\n\n"
             "<knowledge_file>\n" + knowledge + "\n</knowledge_file>"
         ),
         messages=[{"role": "user", "content": question}],
